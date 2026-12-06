@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "ecommerce-data",
+  "title": "E-commerce Data Analyst Rubric",
+  "source": "Rubric Desk (demo company pack)",
+  "passingScore": 65,
+  "dimensions": [
+    {"id": "technical", "label": "Technical coverage", "weight": 0.4, "guidance": "Joins, deduping, funnel stages and seasonality named precisely."},
+    {"id": "structure", "label": "Answer structure", "weight": 0.3, "guidance": "Investigations go hypothesis by hypothesis and end in a decision."},
+    {"id": "communication", "label": "Communication", "weight": 0.3, "guidance": "Talks in orders, customers and rupees, not in table names."}
+  ],
+  "notes": "Modelled on marketplace analyst screens with a live SQL round."
+}

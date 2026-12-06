@@ -1,0 +1,17 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "rubric_desk",
+      "front_man": "rubric_desk",
+      "aliases": [
+        "rubric_desk"
+      ],
+      "url": "rubric_desk"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

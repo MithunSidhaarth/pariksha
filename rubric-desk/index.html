@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rubric Desk — company-style interview rubrics for the open agentic web</title>
+<meta name="description" content="A small open agentic website that publishes interview rubric packs as public JSON, and answers which rubric fits a role. Built to be called by Pariksha and any other agentic site.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗂</text></svg>">
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="script.js"></script>
+<script type="module" src="site.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-row">
+    <div class="brand">
+      <span class="brand-mark">🗂</span>
+      <span class="brand-name">Rubric Desk</span>
+      <span class="brand-sub">open agentic web</span>
+    </div>
+    <nav class="site-nav">
+      <a href="#packs">Packs</a>
+      <a href="#use">Use with Pariksha</a>
+      <a href="#publish">Publish your own</a>
+      <a href="#assistant">Assistant</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="kicker">A companion agentic website</p>
+    <h1>Interview rubrics,<br><span class="accent">published like web pages.</span></h1>
+    <p class="lede">
+      This desk publishes company-style interview rubric packs as plain public JSON files.
+      Its agent network answers which rubric fits a role, and its action bridge lets any other
+      agentic site read the same facts, with no account and no key on this side.
+    </p>
+  </section>
+
+  <section id="packs">
+    <h2 class="section-title">Published packs</h2>
+    <div id="pack-list" class="pack-list"></div>
+  </section>
+
+  <section id="use" class="prose">
+    <h2>Use with Pariksha</h2>
+    <p>
+      <a id="pariksha-link" href="https://mithunsidhaarth.github.io/pariksha/">Pariksha</a>, the mock-interview gym, lists this
+      desk's packs. Ask its assistant which rubric fits a role: it asks this desk's network after a consent card,
+      fetches the pack over CORS, and grades your practice interview with it. The desk never sees your answers;
+      the gym never edits these packs.
+    </p>
+  </section>
+
+  <section id="publish" class="prose">
+    <h2>Publish your own desk</h2>
+    <ol>
+      <li>Write packs as <code>rubrics/&lt;id&gt;.json</code> files following the
+        <a id="schema-link" href="https://github.com/MithunSidhaarth/pariksha/blob/main/rubric-pack.schema.json">rubric pack schema</a>;
+        the repo ships a validator.</li>
+      <li>List them in your own <code>data.js</code> like this site does.</li>
+      <li>Host the folder on any static host with CORS enabled on the public files. GitHub Pages works as is.</li>
+    </ol>
+    <p>Everything on this desk is public by design: rubrics are meant to travel.</p>
+  </section>
+
+  <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+    <h2 id="assistant-heading">Ask the Rubric Desk</h2>
+    <p>The assistant answers which pack fits a role, what a pack contains, and how to publish your own desk.</p>
+    <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below.</p>
+    <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+    <div id="agent-app">
+      <div data-ns-slot="header"></div>
+      <div class="assistant-panels">
+        <div data-ns-slot="chat"></div>
+        <div data-ns-slot="agents"></div>
+      </div>
+      <div data-ns-slot="settings"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Rubric Desk · built by <a href="https://mithunsidhaarth.in">Mithun Sidhaarth</a> for the
+    <a href="https://cognizant-agenticweb.devpost.com/">Open Agentic Web Challenge</a> · agent network at
+    <code>agent-manifest.json</code> · companion of <a href="https://mithunsidhaarth.github.io/pariksha/">Pariksha</a></p>
+  </div>
+</footer>
+
+</body>
+</html>

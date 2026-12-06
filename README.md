@@ -95,3 +95,10 @@ assistant-section.html        template kept for reference (index.html has the fi
 ## License
 
 Apache 2.0. `runtime/` is from the agentify-website skill (Apache 2.0, see `runtime/LICENSE.txt`).
+
+## Companion site: Rubric Desk (`rubric-desk/`)
+
+The second-origin partner lives in `rubric-desk/` and deploys separately to Vercel
+(live: https://pariksha-rubric-desk.vercel.app/). Pariksha's `coach` agent fetches its
+rubric packs cross-origin after the visitor's consent; its action bridge shares all
+three reads with any caller. See `rubric-desk/README.md`.

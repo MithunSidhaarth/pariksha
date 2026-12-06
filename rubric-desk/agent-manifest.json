@@ -1,0 +1,79 @@
+{
+  "brand": "Rubric Desk",
+  "networks": [
+    {
+      "name": "rubric_desk",
+      "front_man": "rubric_desk",
+      "hocon": "./rubric_desk.network.json",
+      "description": "Ask which company-style interview rubric fits a role, read the packs this desk publishes, and learn how to publish your own rubric desk.",
+      "tags": [
+        "agentified-website",
+        "interview-practice",
+        "rubrics"
+      ],
+      "sample_queries": [
+        "Which rubric fits a backend internship at a fintech?",
+        "What rubric packs do you publish, and where are the files?",
+        "What does the fintech SDE pack weigh most?",
+        "How does my campus publish its own rubric desk?",
+        "Start a mock interview for me."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.groq.com/openai/v1",
+    "mock": false,
+    "byok_router": "https://api.groq.com/openai/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local reads only. This desk calls no other sites."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "rubric_desk",
+    "front_man": "rubric_desk",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0f766e"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "rubric_desk",
+        "front_man": "rubric_desk",
+        "aliases": [
+          "rubric_desk"
+        ],
+        "url": "rubric_desk"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_desk_state",
+      "get_rubric_pack",
+      "match_rubric"
+    ]
+  }
+}

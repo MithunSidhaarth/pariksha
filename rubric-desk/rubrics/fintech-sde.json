@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "fintech-sde",
+  "title": "Fintech SDE Intern Rubric",
+  "source": "Rubric Desk (demo company pack)",
+  "passingScore": 70,
+  "dimensions": [
+    {"id": "technical", "label": "Technical coverage", "weight": 0.45, "guidance": "Names correctness tools: transactions, idempotency, validation, tests. Bonus for saying what must never go wrong with money."},
+    {"id": "structure", "label": "Answer structure", "weight": 0.25, "guidance": "Design answers go requirement by requirement. Stories land on what the candidate personally changed."},
+    {"id": "communication", "label": "Communication", "weight": 0.3, "guidance": "Precise over fast. Admits uncertainty about money paths instead of bluffing."}
+  ],
+  "notes": "Modelled on payments-company intern loops. A candidate who jokes about rounding errors should lose points."
+}

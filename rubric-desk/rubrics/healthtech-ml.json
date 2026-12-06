@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "healthtech-ml",
+  "title": "Health-tech ML Intern Rubric",
+  "source": "Rubric Desk (demo company pack)",
+  "passingScore": 70,
+  "dimensions": [
+    {"id": "technical", "label": "Technical coverage", "weight": 0.45, "guidance": "Leakage, calibration, class imbalance and honest test splits named without prompting."},
+    {"id": "structure", "label": "Answer structure", "weight": 0.25, "guidance": "Failure stories end in a changed method, not just a bigger model."},
+    {"id": "communication", "label": "Communication", "weight": 0.3, "guidance": "Treats health data as sensitive unprompted; explains metrics in clinical terms."}
+  ],
+  "notes": "A candidate who brags about a 99 percent score on health data without naming leakage has told you what you need to know."
+}
