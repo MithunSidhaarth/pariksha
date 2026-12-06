@@ -2,7 +2,7 @@
 
 A small open agentic website that publishes interview rubric packs as public JSON files,
 answers which rubric fits a role, and shares all three reads with any other agentic site
-through its action bridge. Companion of [Pariksha](https://mithunsidhaarth.github.io/pariksha/),
+through its action bridge. Companion of [Pariksha](https://mithunsidhaarth.in/pariksha/),
 the mock-interview gym.
 
 Live: **https://pariksha-rubric-desk.vercel.app/**

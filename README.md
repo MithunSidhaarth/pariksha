@@ -6,7 +6,7 @@ The interview runs in your browser. Code picks the questions and computes your s
 the model only relays what the code decided. Rubric packs can come from another website
 on another origin, after you agree on a consent card.
 
-Live: **https://mithunsidhaarth.github.io/pariksha/**
+Live: **https://mithunsidhaarth.in/pariksha/**
 Companion desk: **https://pariksha-rubric-desk.vercel.app/** (network `https://pariksha-rubric-desk.vercel.app/rubric_desk`)
 
 ## What it does
@@ -34,7 +34,7 @@ Companion desk: **https://pariksha-rubric-desk.vercel.app/** (network `https://p
   the build, `bridge-actions.js` by hand). Other agentic sites can call this network;
   they get only the bridge's `get_tracks` read, shared with every site, and none of the
   page's session tools. Sessions and scorecards belong to each visitor and are never shared.
-- Network URL for callers: `https://mithunsidhaarth.github.io/pariksha/pariksha`.
+- Network URL for callers: `https://mithunsidhaarth.in/pariksha/pariksha`.
 
 ## Privacy and keys
 

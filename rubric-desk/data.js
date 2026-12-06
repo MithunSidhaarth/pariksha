@@ -2,7 +2,7 @@
 export const SITE = {
   name: "Rubric Desk",
   tagline: "Company-style interview rubrics for the open agentic web",
-  parikshaUrl: "https://mithunsidhaarth.github.io/pariksha/",
+  parikshaUrl: "https://mithunsidhaarth.in/pariksha/",
   schemaUrl: "https://github.com/MithunSidhaarth/pariksha/blob/main/rubric-pack.schema.json",
 };
 
