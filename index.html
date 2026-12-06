@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pariksha — the interview gym for the open agentic web</title>
+<meta name="description" content="Practice mock interviews in your browser. An agent network runs the interview, code computes your score, and a rubric desk on another origin grades you by its own rules.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡</text></svg>">
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="script.js"></script>
+<script type="module" src="site.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-row">
+    <div class="brand">
+      <span class="brand-mark">प</span>
+      <span class="brand-name">Pariksha</span>
+      <span class="brand-sub">interview gym</span>
+    </div>
+    <nav class="site-nav">
+      <a href="#gym">Gym</a>
+      <a href="#how">How it works</a>
+      <a href="#desk">Rubric Desk</a>
+      <a href="#assistant">Assistant</a>
+      <a href="https://github.com/MithunSidhaarth/pariksha" class="nav-repo">Source</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="kicker">An open agentic website · Cognizant Open Agentic Web Challenge</p>
+    <h1>Practice the interview.<br><span class="accent">Keep the receipts.</span></h1>
+    <p class="lede">
+      Pariksha runs a mock campus interview right in this page. The questions are picked by code,
+      not by the model. Your score is computed by code you can read, from what you actually said.
+      And the rubric can come from another website on another origin, fetched and run here after you agree,
+      the way the open agentic web is meant to work.
+    </p>
+    <div class="hero-cta">
+      <a class="btn primary" href="#gym">Start a mock interview</a>
+      <a class="btn ghost" href="#assistant">Ask the assistant first</a>
+    </div>
+    <ul class="hero-points">
+      <li><strong>No key needed to look around.</strong> The gym, the scoring and the rubric viewer run without any AI key.</li>
+      <li><strong>Your key, your model.</strong> The assistant uses the LLM provider you configure below. Pariksha pays for nothing and sees nothing.</li>
+      <li><strong>Voice answers.</strong> Answer out loud; the browser transcribes locally and the pace goes into your score.</li>
+    </ul>
+  </section>
+
+  <section id="gym" class="panel-grid">
+
+    <div class="card" id="setup-panel">
+      <h2>1 · Set up</h2>
+      <label for="track-select">Track</label>
+      <select id="track-select"></select>
+      <label for="rubric-select">Rubric pack</label>
+      <select id="rubric-select"></select>
+      <button id="start-btn" class="btn primary" type="button">Start the interview</button>
+      <p class="note" id="setup-note"></p>
+      <p class="error" id="setup-error" hidden></p>
+
+      <details class="desk-fetch">
+        <summary>Load a rubric pack from a URL</summary>
+        <p class="note">Any rubric desk can publish packs. Paste a pack URL, for example one listed on the
+        <a id="desk-link" href="https://pariksha-rubric-desk.vercel.app/">Rubric Desk</a>.</p>
+        <input id="pack-url-input" type="url" placeholder="https://…/rubrics/<pack>.json" spellcheck="false">
+        <button id="fetch-pack-btn" class="btn ghost" type="button">Fetch pack</button>
+        <p class="error" id="pack-error" hidden></p>
+      </details>
+    </div>
+
+    <div class="card" id="session-panel" data-state="idle">
+      <h2>2 · Answer</h2>
+      <p class="progress" id="session-progress"></p>
+      <blockquote id="current-question">No interview running.</blockquote>
+      <label for="answer-input">Your answer</label>
+      <textarea id="answer-input" rows="7" maxlength="4000" placeholder="Speak or type your answer here…"></textarea>
+      <div class="answer-row">
+        <button id="mic-btn" class="btn ghost" type="button">🎙 Speak</button>
+        <button id="submit-answer-btn" class="btn primary" type="button">Submit answer</button>
+        <button id="end-btn" class="btn danger" type="button" disabled>End interview</button>
+      </div>
+      <p class="note" id="answer-metrics"></p>
+      <p class="error" id="answer-error" hidden></p>
+    </div>
+
+    <div class="card" id="scorecard-panel">
+      <h2>3 · Scorecard</h2>
+      <p class="note" id="scorecard-empty">Finish an interview and the scorecard appears here. Every number on it is computed by <code>data.js</code>, never invented by the model.</p>
+      <div id="scorecard-body" hidden>
+        <div class="sc-head">
+          <span class="sc-overall" id="sc-overall">-</span>
+          <span class="sc-verdict" id="sc-verdict"></span>
+        </div>
+        <p class="note" id="sc-meta"></p>
+        <div class="sc-row"><span>Technical coverage</span><div class="bar"><div class="fill" id="sc-bar-technical"></div></div><span class="num" id="sc-num-technical">-</span></div>
+        <div class="sc-row"><span>Answer structure</span><div class="bar"><div class="fill" id="sc-bar-structure"></div></div><span class="num" id="sc-num-structure">-</span></div>
+        <div class="sc-row"><span>Communication</span><div class="bar"><div class="fill" id="sc-bar-communication"></div></div><span class="num" id="sc-num-communication">-</span></div>
+      </div>
+    </div>
+
+  </section>
+
+  <section id="how" class="prose">
+    <h2>How it works</h2>
+    <ol>
+      <li><strong>Code picks the questions.</strong> Each track has a bank of eight questions. A seeded shuffle in
+        <code>data.js</code> picks five per session. The assistant cannot see which questions come next and cannot swap them.</li>
+      <li><strong>You answer, code scores.</strong> Each answer gets counted: words, filler words, speaking pace when you use the mic,
+        STAR markers for story questions, and coverage of the concepts the question targets. The assistant relays these numbers;
+        it never makes them up.</li>
+      <li><strong>A coach reads the scorecard.</strong> At the end, a second agent reads the finished scorecard and gives you the two
+        things to fix first. The verdict bands are fixed in code, so its words can never move your score.</li>
+      <li><strong>Rubrics travel.</strong> Rubric packs are plain JSON files. The Rubric Desk on another origin publishes company-style
+        packs; with your OK on the consent card, Pariksha's agents ask the desk and load its pack here.</li>
+    </ol>
+  </section>
+
+  <section id="desk" class="prose">
+    <h2>The Rubric Desk</h2>
+    <p>
+      The <a id="desk-link-2" href="https://pariksha-rubric-desk.vercel.app/">Rubric Desk</a> is a second, small open agentic website on its
+      own origin. It publishes rubric packs as public JSON and its own agent network answers questions about them. Pariksha lists the
+      desk's packs, asks its network which rubric fits a role (after the consent card), and fetches the pack itself over CORS.
+      Any campus club or company can publish its own desk with the same
+      <a href="https://github.com/MithunSidhaarth/pariksha">schema and validator</a>.
+    </p>
+  </section>
+
+  <section class="prose">
+    <h2>What this gym does not do</h2>
+    <ul>
+      <li>It is not connected to real companies and cannot book real interviews.</li>
+      <li>It does not write answers for you during a live interview. Practice is the point.</li>
+      <li>It does not record or upload audio. Speech recognition happens in your browser; only the transcript you submit is scored.</li>
+      <li>It does not review resumes, cover letters or salary questions.</li>
+    </ul>
+  </section>
+
+  <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+    <h2 id="assistant-heading">Ask Pariksha</h2>
+    <p>The assistant runs in your browser, starts and ends interviews for you, fetches rubric packs, and can ask the Rubric Desk after you agree.</p>
+    <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+    <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+    <div id="agent-app">
+      <div data-ns-slot="header"></div>
+      <div class="assistant-panels">
+        <div data-ns-slot="chat"></div>
+        <div data-ns-slot="agents"></div>
+      </div>
+      <div data-ns-slot="settings"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Pariksha (परीक्षा, “exam”) · built by <a href="https://mithunsidhaarth.in">Mithun Sidhaarth</a> for the
+    <a href="https://cognizant-agenticweb.devpost.com/">Open Agentic Web Challenge</a> · agent network published at
+    <code>agent-manifest.json</code> · source on <a href="https://github.com/MithunSidhaarth/pariksha">GitHub</a></p>
+  </div>
+</footer>
+
+</body>
+</html>

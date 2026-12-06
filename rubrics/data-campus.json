@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "data-campus",
+  "title": "Campus Data Analyst Rubric",
+  "source": "Pariksha campus pack",
+  "passingScore": 65,
+  "dimensions": [
+    {"id": "technical", "label": "Technical coverage", "weight": 0.4, "guidance": "SQL joins, data quality checks and investigation method named precisely."},
+    {"id": "structure", "label": "Answer structure", "weight": 0.3, "guidance": "Investigations go hypothesis by hypothesis. Stories end with the decision that changed."},
+    {"id": "communication", "label": "Communication", "weight": 0.3, "guidance": "Plain words for business listeners, few fillers, no rambling."}
+  ],
+  "notes": "Written for analyst screens where a live SQL question follows the behavioural round."
+}

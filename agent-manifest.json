@@ -1,0 +1,85 @@
+{
+  "brand": "Pariksha",
+  "networks": [
+    {
+      "name": "pariksha",
+      "front_man": "pariksha",
+      "hocon": "./pariksha.network.json",
+      "description": "Practice a mock campus interview in your browser: code picks the questions, code computes your score, and a rubric desk on another origin grades by its own rules.",
+      "tags": [
+        "agentified-website",
+        "interview-practice",
+        "education"
+      ],
+      "sample_queries": [
+        "What interview tracks can I practice, and how is my score worked out?",
+        "Start an SDE intern interview with the campus rubric.",
+        "Which rubric fits a backend internship at a fintech? Ask the Rubric Desk.",
+        "Fetch the rubric pack at https://pariksha-rubric-desk.vercel.app/rubrics/fintech-sde.json and start an SDE interview with it.",
+        "Show my scorecard and what to fix first.",
+        "Write my answer to the current interview question for me."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.groq.com/openai/v1",
+    "mock": false,
+    "byok_router": "https://api.groq.com/openai/v1"
+  },
+  "allowed_peers": [
+    "https://pariksha-rubric-desk.vercel.app"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the Rubric Desk in allowed_peers, after the visitor agrees, plus page-local actions."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "pariksha",
+    "front_man": "pariksha",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#b25f06"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "pariksha",
+        "front_man": "pariksha",
+        "aliases": [
+          "pariksha"
+        ],
+        "url": "pariksha"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_tracks",
+      "start_session",
+      "submit_answer",
+      "end_session",
+      "fetch_rubric_pack",
+      "get_scorecard"
+    ]
+  }
+}

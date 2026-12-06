@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "ml-campus",
+  "title": "Campus ML Intern Rubric",
+  "source": "Pariksha campus pack",
+  "passingScore": 65,
+  "dimensions": [
+    {"id": "technical", "label": "Technical coverage", "weight": 0.45, "guidance": "Uses correct ML vocabulary: split, leakage, metric, baseline. Honest about what the numbers prove."},
+    {"id": "structure", "label": "Answer structure", "weight": 0.25, "guidance": "Failure stories name what changed after. Concept answers give one concrete example."},
+    {"id": "communication", "label": "Communication", "weight": 0.3, "guidance": "Explains without jargon stacking, few fillers, steady pace."}
+  ],
+  "notes": "Rewards honest baselines and failure stories over big model names."
+}

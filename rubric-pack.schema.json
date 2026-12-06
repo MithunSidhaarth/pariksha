@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/MithunSidhaarth/pariksha/blob/main/rubric-pack.schema.json",
+  "title": "Pariksha rubric pack",
+  "description": "An interview rubric pack published by a rubric desk on the open agentic web.",
+  "type": "object",
+  "required": ["schemaVersion", "id", "title", "source", "dimensions"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "id": { "type": "string", "minLength": 1, "maxLength": 80 },
+    "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "source": { "type": "string", "minLength": 1, "maxLength": 300 },
+    "passingScore": { "type": "number", "minimum": 0, "maximum": 100 },
+    "dimensions": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "required": ["id", "label", "weight"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "minLength": 1, "maxLength": 60 },
+          "label": { "type": "string", "minLength": 1, "maxLength": 120 },
+          "weight": { "type": "number", "minimum": 0, "maximum": 1 },
+          "guidance": { "type": "string", "maxLength": 600 }
+        }
+      }
+    },
+    "notes": { "type": "string", "maxLength": 1000 }
+  }
+}

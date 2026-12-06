@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "sde-campus",
+  "title": "Campus SDE Intern Rubric",
+  "source": "Pariksha campus pack",
+  "passingScore": 65,
+  "dimensions": [
+    {"id": "technical", "label": "Technical coverage", "weight": 0.4, "guidance": "Names the real concepts the question targets: data structures, debugging method, system pieces."},
+    {"id": "structure", "label": "Answer structure", "weight": 0.3, "guidance": "Story answers follow situation, task, action, result. Concept answers lead with the definition, then an example."},
+    {"id": "communication", "label": "Communication", "weight": 0.3, "guidance": "Few filler words, steady pace, neither one-line nor rambling."}
+  ],
+  "notes": "Written for Indian campus SDE internship loops: one technical round, one project round."
+}
